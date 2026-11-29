@@ -18,8 +18,9 @@
     핵심 행동: 사전 예약 페이지 선택 유도
     정보 순서: 소개>기능>방법>세션 설정
     -->
-  <header>
-  <h1>THALASSA</h1>
+  <header class="site-header">
+  <div class="header-inner">
+  <h1 class="sidebar-title"><img src="assets/images/title_s.png" alt="THALASSA" class="sidebar-logo"></h1>
   <p>THALASSA 가상의 게임 사전예약 페이지</p>
 
   <button id="menu-toggle" 
@@ -27,28 +28,75 @@
           type="button" 
           aria-controls="main-nav" 
           aria-expanded="false">메뉴 열기</button>
+  <a class="sidebar-cta" href="#character-reservation"><span aria-hidden="true">✦</span> 캐릭터 선점하기</a>
   <nav id="main-nav" class="main-nav" aria-label="주요 메뉴">
     <a href="#about">게임 소개</a>
-    <a href="#features">게임 설명</a>
-    <a href="#steps">이용 방법</a>
+    <a href="#features">캐릭터 소개</a>
+    <a href="#character-reservation">캐릭터 선점하기</a>
     <a href="#subscribe">사전예약 소식 받기</a>
   </nav>
+  <div class="sidebar-bgm">
+    <p>BGM</p>
+    <audio src="assets/Ael Thara Nai.mp3" controls autoplay loop></audio>
+  </div>
+  </div>
   </header>
   
   <main>
+    
+    <img src="assets/images/title_s.png"
+     alt="THALASSA"
+     class="main-title-logo">
+
     <section id="about">
+      <h2>게임 소개</h2>
+      <div class="gameplay-slider" aria-label="플레이 스크린샷">
+        </div>
         
-  <h2>THALASSA</h2>
-  <h3>TITLE</h3>
+<div class="gameplay-slider" aria-label="플레이 스크린샷">
 
-  <img src="assets/images/title_s.png" alt="게임 타이틀 이미지">
-  <p>'가제'게임 타이틀 BI와 일러스트</p>
+    <div class="gameplay-slide" id="gameplay-slide-1">
+        <img src="assets/images/gameplay_ss01.png" alt="천의 집행자 보스 전투 화면">
+        <p>천의 집행자</p>
+    </div>
 
-  <audio src="assets/Ael Thara Nai.mp3" controls autoplay loop></audio>
-</section>
+    <div class="gameplay-slide" id="gameplay-slide-2" hidden>
+        <img src="assets/images/bg00.png" alt="튜토리얼 배경">
+        <p>튜토리얼 배경</p>
+    </div>
+
+    <div class="gameplay-slide" id="gameplay-slide-3" hidden>
+        <img src="assets/images/gameplay_ss02.png" alt="용암의 추종자 바르칸 보스 전투 화면">
+        <p>용암의 추종자 바르칸</p>
+    </div>
+
+    <div class="gameplay-slide" id="gameplay-slide-4" hidden>
+        <img src="assets/images/gameplay_ss03.png" alt="해저의 수호자 보스 전투 화면">
+        <p>해저의 수호자</p>
+    </div>
+
+    <div class="gameplay-slide" id="gameplay-slide-5" hidden>
+        <img src="assets/images/background_bg01.png" alt="에테르">
+        <p>에테르</p>
+    </div>
+
+    <div class="gameplay-slide" id="gameplay-slide-6" hidden>
+        <img src="assets/images/background_bg02.png" alt="아르카디아">
+        <p>아르카디아</p>
+    </div>
+
+    <div class="gameplay-slider-controls">
+        <button type="button" id="gameplay-prev" aria-label="이전 스크린샷">이전</button>
+        <span id="gameplay-counter" aria-live="polite">1 / 6</span>
+        <button type="button" id="gameplay-next" aria-label="다음 스크린샷">다음</button>
+    </div>
+
+  </div>
+
+    </section>
 
     <section id="features">
- <h2>캐릭터 설명</h2>
+      <h2>캐릭터 소개</h2>
   <div class="tabs" role="tablist" aria-label="기능 선택">
     
     <button
@@ -166,9 +214,9 @@
   <h2>이용 방법</h2>
   <ol>
     <li>회원가입 및 로그인</li>
-    <li>원하는 캐릭터를 선택합니다.</li>
-    <li>세계관을 선택합니다.</li>
-    <li>튜토리얼을 확인합니다.</li>
+    <li>시작 지역과 캐릭터를 선택합니다.</li>
+    <li>캐릭터명을 작성합니다.</li>
+    <li>캐릭터명을 확인합니다.</li>
     <li>피드백을 전달합니다.</li>
   </ol>
     </section>
@@ -178,10 +226,10 @@
           <p class="reservation-eyebrow">THALASSA / CHARACTER RESERVATION</p>
           <h2 id="reservation-title">캐릭터 선점하기</h2>
           <p>시작 지역과 수호 캐릭터를 선택해 나만의 캐릭터를 선점하세요.</p>
-          <button type="button" id="openReserve">캐릭터 선점 시작하기</button>
+          <!-- <button type="button" id="openReserve">캐릭터 선점 시작하기</button> -->
         </div>
     
-        <div id="reservePanel" hidden>
+        <div id="reservePanel">
           <div class="reserve-progress" aria-label="캐릭터 선점 진행 단계">
             <div class="reserve-progress-item is-active"><span>1</span> 지역 · 캐릭터</div>
             <div class="reserve-progress-item"><span>2</span> 캐릭터명</div>

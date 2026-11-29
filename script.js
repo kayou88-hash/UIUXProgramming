@@ -1,4 +1,5 @@
-// 주소에 맞는 현재 메뉴 표시 및 모바일 메뉴
+
+ // 주소에 맞는 현재 메뉴 표시 및 모바일 메뉴
 const navLinks = document.querySelectorAll(".main-nav a");
 const menuToggle = document.querySelector("#menu-toggle");
 const mainNav = document.querySelector("#main-nav");
@@ -11,26 +12,24 @@ function updateCurrentNav() {
             : link === navLinks[0];
         link.classList.toggle("is-current", current);
         if (current) {
-            link.setAttribute("aria-current", "page");
+            link.setAttribute("aria-current", "location");
         } else {
             link.removeAttribute("aria-current");
         }
     });
 
-    const currentLink = document.querySelector('.main-nav a[aria-current="page"]');
+    const currentLink = document.querySelector('.main-nav a[aria-current="location"]');
     const pageName = currentLink ? currentLink.textContent.trim() : "홈";
     document.title = pageName + " | THALASSA";
-
 }
 
 window.addEventListener("hashchange", updateCurrentNav);
 updateCurrentNav();
 
-    menuToggle.addEventListener("click", function() {
+menuToggle.addEventListener("click", function() {
     const isOpen = mainNav.classList.toggle("is-open");
     menuToggle.textContent = isOpen ? "메뉴 닫기" : "메뉴 열기";
     menuToggle.setAttribute("aria-expanded", String(isOpen));
-
 });
 
 // Esc 키로 모바일 메뉴 닫기
@@ -42,7 +41,6 @@ document.addEventListener("keydown", function(event) {
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.focus();
 });
-
 
 navLinks.forEach(function(link) {
     link.addEventListener("click", function() {
@@ -58,12 +56,11 @@ const serviceName = "THALASSA";
 let isSubscribed = false;
 let submitCount = 0;
 
-
 function makeSubscribeMessage(email, subscribed) {
     if (subscribed == true) {
-        return email + "로 신청이 완료되었습니다.";  
+        return email + "로 신청이 완료되었습니다.";
     }
-    
+
     return "이메일을 입력한 뒤 신청해주세요.";
 }
 
@@ -77,18 +74,18 @@ function handleSubscribe(event) {
 
     const subscriberEmail = emailInput.value.trim();
 
-    if (subscriberEmail ==="") {
+    if (subscriberEmail === "") {
         subscribeMessage.textContent =
-          "이메일을 입력한 뒤 신청해주세요.";
+            "이메일을 입력한 뒤 신청해주세요.";
         emailInput.focus();
         return;
     }
 
     isSubscribed = true;
     submitCount += 1;
-    
-    subscribeMessage.textContent = 
-      makeSubscribeMessage(subscriberEmail, isSubscribed);
+
+    subscribeMessage.textContent =
+        makeSubscribeMessage(subscriberEmail, isSubscribed);
 
     subscribeMessage.classList.add("is-success");
 
@@ -103,30 +100,27 @@ subscribeform.addEventListener("submit", handleSubscribe);
 const agreeCheck = document.querySelector("#agreeCheck");
 const startButton = document.querySelector("#startButton");
 
-
 // function handlenicknameInput(){
 //     const maxLength = nicknameInput.maxLength;
 //     const currentLength = Math.min(nicknameInput.value.length, maxLength);
-
 //     nicknameCount.textContent = currentLength + " / " + maxLength;
 // }
 
 // nicknameInput.addEventListener("input", handlenicknameInput);
 
 function handleAgreeChange() {
-   const agreed = agreeCheck.checked;
+    const agreed = agreeCheck.checked;
 
-   startButton.disabled = !agreed;
-   agreeMessage.textContent = agreed
-    ? "테스트 피드백을 작성할 수 있습니다."
-    : "동의 후 게임 테스트 피드백을 작성할 수 있습니다.";
+    startButton.disabled = !agreed;
+    agreeMessage.textContent = agreed
+        ? "테스트 피드백을 작성할 수 있습니다."
+        : "동의 후 게임 테스트 피드백을 작성할 수 있습니다.";
 
-   if(agreed) {
-    agreeMessage.classList.add("is-ready");
-   } else {
-    agreeMessage.classList.remove("is-ready");
-
-   }
+    if (agreed) {
+        agreeMessage.classList.add("is-ready");
+    } else {
+        agreeMessage.classList.remove("is-ready");
+    }
 }
 
 agreeCheck.addEventListener("change", handleAgreeChange);
@@ -135,18 +129,18 @@ const tabs = document.querySelectorAll(".tab");
 const panels = document.querySelectorAll(".panel");
 
 function resetTabsAndPanels() {
-    tabs.forEach(function (tab) {
+    tabs.forEach(function(tab) {
         tab.classList.remove("is-active");
         tab.setAttribute("aria-selected", "false");
-
     });
+
     panels.forEach(function(panel) {
         panel.classList.remove("is-active");
         panel.hidden = true;
     });
 }
 
-function activateTab(clickedTab){
+function activateTab(clickedTab) {
     const targetSelector = clickedTab.dataset.target;
     const targetPanel = document.querySelector("#" + targetSelector);
 
@@ -163,14 +157,17 @@ function handleTabClick(event) {
 
     // NYRA, SILEX: 아르카디아 / NULL_7, VARKAN: 에테르
     const character = event.currentTarget.textContent.trim();
-    document.body.classList.toggle("dark", character === "NULL_7" || character === "VARKAN");
+    document.body.classList.toggle(
+        "dark",
+        character === "NULL_7" || character === "VARKAN"
+    );
 }
 
-tabs.forEach(function (tab) {
+tabs.forEach(function(tab) {
     tab.addEventListener("click", handleTabClick);
 });
 
-//
+// 초기 캐릭터 NULL_7에 맞는 배경
 document.body.classList.add("dark");
 
 const trainingFlow = document.querySelector("#training-flow");
@@ -189,15 +186,21 @@ const finishButton = document.querySelector("#finish-button");
 const restartButton = document.querySelector("#restart-button");
 const summaryTitle = document.querySelector("#summary-title");
 const summaryDuration = document.querySelector("#summary-duration");
-const summaryQna = document.querySelector("#summary-qna")
+const summaryQna = document.querySelector("#summary-qna");
 const durationValues = ["3", "5", "10"];
 
 const formData = {
-    title:"", duration:"5", qna: false, qnaCount:"2"
+    title: "",
+    duration: "5",
+    qna: false,
+    qnaCount: "2"
 };
 
 function showStep(index) {
-    flowSteps.forEach((step, i) => { step.hidden = i !== index; });
+    flowSteps.forEach((step, i) => {
+        step.hidden = i !== index;
+    });
+
     progressItems.forEach((item, i) => {
         item.classList.toggle("is-active", i === index);
     });
@@ -208,38 +211,43 @@ const recordingCancel = document.querySelector("#recording-cancel");
 const recordingConfirm = document.querySelector("#recording-confirm");
 
 function revokeRecordingAgreement() {
-    agreeCheck.checked=false;
+    agreeCheck.checked = false;
     trainingFlow.hidden = true;
     handleAgreeChange();
     agreeCheck.focus();
 }
 
 startButton.addEventListener("click", () => {
-    if(!agreeCheck.checked) return;
+    if (!agreeCheck.checked) return;
     recordingDialog.showModal();
 });
+
 recordingCancel.addEventListener("click", () => {
     recordingDialog.close();
     revokeRecordingAgreement();
 });
+
 recordingDialog.addEventListener("cancel", revokeRecordingAgreement);
+
 recordingConfirm.addEventListener("click", () => {
-    if(!agreeCheck.checked) return;
+    if (!agreeCheck.checked) return;
     recordingDialog.close();
     trainingFlow.hidden = false;
     showStep(0);
-    trainingFlow.scrollIntoView({behavior : "smooth"});
+    trainingFlow.scrollIntoView({ behavior: "smooth" });
     titleInput.focus();
 });
 
 function validateTitle() {
     const value = titleInput.value.trim();
-    if(!value) {
+
+    if (!value) {
         titleError.textContent = "발표 제목을 입력해 주세요.";
         titleInput.classList.add("has-error");
         titleInput.focus();
         return false;
     }
+
     titleError.textContent = "";
     titleInput.classList.remove("has-error");
     formData.title = value;
@@ -247,44 +255,55 @@ function validateTitle() {
 }
 
 titleNext.addEventListener("click", () => {
-    if(!validateTitle()) return;
+    if (!validateTitle()) return;
     showStep(1);
 });
 
 qnaOption.addEventListener("change", () => {
-    qnaOptions.hidden =! qnaOption.checked;
+    qnaOptions.hidden = !qnaOption.checked;
 });
 
 optionPrev.addEventListener("click", () => showStep(0));
+
 optionNext.addEventListener("click", () => {
     formData.duration = durationValues[durationRange.value];
     formData.qna = qnaOption.checked;
+
     const count = document.querySelector('input[name="qna-count"]:checked');
     formData.qnaCount = count.value;
+
     summaryTitle.textContent = formData.title;
     summaryDuration.textContent = formData.duration + "시간";
-    summaryQna.textContent = formData.qna ? formData.qnaCount + "회 포함" : "미포함";
+    summaryQna.textContent = formData.qna
+        ? formData.qnaCount + "회 포함"
+        : "미포함";
+
     showStep(2);
-
-
 });
 
 summaryPrev.addEventListener("click", () => showStep(1));
 finishButton.addEventListener("click", () => showStep(3));
+
 restartButton.addEventListener("click", () => {
     formData.title = "";
     formData.duration = "5";
-    formData.qna=false;
+    formData.qna = false;
     formData.qnaCount = "2";
+
     titleInput.classList.remove("has-error");
     durationRange.value = "1";
     durationValues.value = "1시간";
     qnaOption.checked = false;
     qnaOptions.hidden = true;
-    document.querySelector('input[name="qna-count"][value="2"]'). checked = true;
+
+    document.querySelector(
+        'input[name="qna-count"][value="2"]'
+    ).checked = true;
+
     summaryTitle.textContent = "";
     summaryDuration.textContent = "";
     summaryQna.textContent = "";
+
     showStep(0);
 });
 
@@ -306,34 +325,44 @@ const reservationEmpty = document.querySelector("#reservationEmpty");
 const reserveCreateAnother = document.querySelector("#reserveCreateAnother");
 const cancelReserve = document.querySelector("#cancelReserve");
 const filterButtons = document.querySelectorAll(".filter-button");
+
 let currentFilter = "all";
 
 filterButtons.forEach(function(button) {
     button.addEventListener("click", function() {
         currentFilter = button.dataset.filter;
+
         filterButtons.forEach(function(item) {
             const selected = item === button;
             item.classList.toggle("is-active", selected);
             item.setAttribute("aria-pressed", String(selected));
         });
+
         showReservationCards();
     });
 });
 
 const reservedNames = ["관리자", "운영자", "THALASSA"];
 const storageName = "thalassa-character-reservations-v1";
+
 let reservePage = 0;
 let nicknameChecked = false;
 let currentIndex = -1;
 let savedReservations = [];
 
-// 선점목록
+// 선점 목록
 try {
     savedReservations = JSON.parse(localStorage.getItem(storageName)) || [];
-    if (!Array.isArray(savedReservations)) savedReservations = [];
+
+    if (!Array.isArray(savedReservations)) {
+        savedReservations = [];
+    }
+
     // 기존 저장 기록에는 cancelled 속성이 없으므로 선점 완료로 취급합니다.
     savedReservations.forEach(function(item) {
-        if (typeof item.cancelled !== "boolean") item.cancelled = false;
+        if (typeof item.cancelled !== "boolean") {
+            item.cancelled = false;
+        }
     });
 } catch (error) {
     savedReservations = [];
@@ -343,11 +372,19 @@ function saveReservations() {
     localStorage.setItem(storageName, JSON.stringify(savedReservations));
 }
 
-//
 function removeReservation(index) {
-    if (index < 0 || !savedReservations[index] || savedReservations[index].cancelled) return;
-    if (!confirm(savedReservations[index].nickname + " 캐릭터의 선점을 취소할까요?")) return;
+    if (
+        index < 0 ||
+        !savedReservations[index] ||
+        savedReservations[index].cancelled
+    ) return;
+
+    if (!confirm(
+        savedReservations[index].nickname + " 캐릭터의 선점을 취소할까요?"
+    )) return;
+
     savedReservations[index].cancelled = true;
+
     try {
         saveReservations();
     } catch (error) {
@@ -355,9 +392,10 @@ function removeReservation(index) {
         alert("취소 상태를 저장하지 못했습니다. 다시 시도해주세요.");
         return;
     }
+
     showReservationCards();
     resetReservation();
-    reservePanel.hidden = true;
+    // reservePanel.hidden = true; //캐릭터선택하기 제거하면서 같이 제거
 }
 
 function selectedRegion() {
@@ -370,13 +408,16 @@ function selectedGuardian() {
 
 function showReserveStep(index) {
     reservePage = index;
+
     reserveSteps.forEach(function(step, i) {
         step.hidden = i !== index;
     });
+
     reserveProgress.forEach(function(item, i) {
         item.classList.toggle("is-active", i === Math.min(index, 2));
         item.classList.toggle("is-done", i < Math.min(index, 2));
     });
+
     reserveBack.hidden = index === 0 || index === 3;
     reserveNext.hidden = index === 3;
     reserveNext.textContent = index === 2 ? "선점 완료" : "다음 단계";
@@ -384,16 +425,21 @@ function showReserveStep(index) {
 }
 
 function resetReservation() {
-    document.querySelectorAll('input[name="region-choice"], input[name="guardian-choice"]').forEach(function(input) {
+    document.querySelectorAll(
+        'input[name="region-choice"], input[name="guardian-choice"]'
+    ).forEach(function(input) {
         input.checked = false;
     });
+
     reserveNickname.value = "";
     reserveNicknameCount.textContent = "0 / 10";
     nicknameMessage.textContent = "중복 확인이 필요합니다.";
     nicknameMessage.classList.remove("is-valid");
+
     cancelReserve.hidden = false;
     nicknameChecked = false;
     currentIndex = -1;
+
     showReserveStep(0);
 }
 
@@ -401,86 +447,135 @@ function showCompletedReservation(item) {
     document.querySelector("#completeRegion").textContent = item.region;
     document.querySelector("#completeGuardian").textContent = item.guardian;
     document.querySelector("#completeNickname").textContent = item.nickname;
+
     // 취소된 기록은 확인할 수 있지만 다시 취소할 수 없습니다.
     cancelReserve.hidden = item.cancelled === true;
+
     reserveSteps[3].querySelector(".reserve-help").textContent =
-        item.cancelled ? "취소된 선점 내역입니다." : "선점이 완료되었습니다.";
+        item.cancelled
+            ? "취소된 선점 내역입니다."
+            : "선점이 완료되었습니다.";
+
     reservePanel.hidden = false;
     showReserveStep(3);
-    reservePanel.scrollIntoView({behavior: "smooth", block: "start"});
+
+    reservePanel.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 }
 
-// 저장한 캐릭터를 카드로
+// 12주차: 데이터 한 건을 재사용 가능한 카드 컴포넌트로 생성
+function createReservationCard(item) {
+    const index = savedReservations.indexOf(item);
+
+    const card = document.createElement("article");
+    card.className = "reservation-card";
+
+    const top = document.createElement("div");
+    top.className = "reservation-card-top";
+
+    const status = document.createElement("span");
+    status.className = "reservation-card-status";
+    status.textContent = item.cancelled ? "취소됨" : "선점 완료";
+
+    if (item.cancelled) {
+        card.classList.add("is-cancelled");
+    }
+
+    const date = document.createElement("span");
+    date.className = "reservation-card-date";
+    date.textContent = item.date;
+
+    top.append(status, date);
+
+    const name = document.createElement("h3");
+    name.textContent = item.nickname;
+
+    const detail = document.createElement("p");
+    detail.className = "reservation-card-details";
+    detail.textContent = item.region + " · " + item.guardian;
+
+    const actions = document.createElement("div");
+    actions.className = "reservation-card-actions";
+
+    const viewButton = document.createElement("button");
+    viewButton.type = "button";
+    viewButton.dataset.action = "open";
+    viewButton.textContent = "내역 보기";
+
+    viewButton.addEventListener("click", function() {
+        currentIndex = index;
+        showCompletedReservation(item);
+    });
+
+    const cancelButton = document.createElement("button");
+    cancelButton.type = "button";
+    cancelButton.dataset.action = "toggle";
+    cancelButton.className = "reservation-card-cancel";
+    cancelButton.textContent = "선점 취소";
+
+    cancelButton.addEventListener("click", function() {
+        removeReservation(index);
+    });
+
+    actions.append(viewButton);
+
+    if (!item.cancelled) {
+        actions.append(cancelButton);
+    }
+
+    card.append(top, name, detail, actions);
+
+    return card;
+}
+
 function showReservationCards() {
     const visibleReservations = savedReservations.filter(function(item) {
-        if (currentFilter === "cancelled") return item.cancelled === true;
-        if (currentFilter === "active") return item.cancelled !== true;
+        if (currentFilter === "cancelled") {
+            return item.cancelled === true;
+        }
+
+        if (currentFilter === "active") {
+            return item.cancelled !== true;
+        }
+
         return true;
     });
 
     reservationCards.innerHTML = "";
     reservationCount.textContent = visibleReservations.length;
-    reservationCount.setAttribute("aria-label", "현재 표시 중인 선점 내역 " + visibleReservations.length + "건");
+
+    reservationCount.setAttribute(
+        "aria-label",
+        "현재 표시 중인 선점 내역 " + visibleReservations.length + "건"
+    );
+
     reservationEmpty.hidden = visibleReservations.length !== 0;
+
     reservationEmpty.textContent = savedReservations.length === 0
         ? "아직 선점한 캐릭터가 없습니다."
         : "선택한 상태의 캐릭터가 없습니다. 다른 필터를 선택해 보세요.";
 
     visibleReservations.forEach(function(item) {
-        const index = savedReservations.indexOf(item);
-        const card = document.createElement("article");
-        card.className = "reservation-card";
-
-        const top = document.createElement("div");
-        top.className = "reservation-card-top";
-        const status = document.createElement("span");
-        status.className = "reservation-card-status";
-        status.textContent = item.cancelled ? "취소됨" : "선점 완료";
-        if (item.cancelled) card.classList.add("is-cancelled");
-        const date = document.createElement("span");
-        date.className = "reservation-card-date";
-        date.textContent = item.date;
-        top.append(status, date);
-
-        const name = document.createElement("h3");
-        name.textContent = item.nickname;
-        const detail = document.createElement("p");
-        detail.className = "reservation-card-details";
-        detail.textContent = item.region + " · " + item.guardian;
-
-        const actions = document.createElement("div");
-        actions.className = "reservation-card-actions";
-        const viewButton = document.createElement("button");
-        viewButton.type = "button";
-        viewButton.textContent = "내역 보기";
-        viewButton.addEventListener("click", function() {
-            currentIndex = index;
-            showCompletedReservation(item);
-        });
-
-        const cancelButton = document.createElement("button");
-        cancelButton.type = "button";
-        cancelButton.className = "reservation-card-cancel";
-        cancelButton.textContent = "선점 취소";
-        cancelButton.addEventListener("click", function() {
-            removeReservation(index);
-        });
-
-        actions.append(viewButton);
-        if (!item.cancelled) actions.append(cancelButton);
-        card.append(top, name, detail, actions);
-        reservationCards.append(card);
+        reservationCards.append(createReservationCard(item));
     });
 }
 
-openReserve.addEventListener("click", function() {
-    resetReservation();
-    reservePanel.hidden = false;
-    reservePanel.scrollIntoView({behavior: "smooth", block: "start"});
-});
+// openReserve.addEventListener("click", function() {
+//     resetReservation();
+//     reservePanel.hidden = false;
+
+//     reservePanel.scrollIntoView({
+//         behavior: "smooth",
+//         block: "start"
+//     });
+// }); //캐릭터선점하기 제거하면서 해당부분 제거
 
 reserveNickname.addEventListener("input", function() {
-    reserveNicknameCount.textContent = reserveNickname.value.length + " / 10";
+    reserveNicknameCount.textContent =
+        reserveNickname.value.length + " / 10";
+
     nicknameChecked = false;
     nicknameMessage.textContent = "중복 확인이 필요합니다.";
     nicknameMessage.classList.remove("is-valid");
@@ -488,9 +583,11 @@ reserveNickname.addEventListener("input", function() {
 
 checkNickname.addEventListener("click", function() {
     const name = reserveNickname.value.trim();
+
     const used = savedReservations.some(function(item) {
         return item.nickname === name && !item.cancelled;
     });
+
     if (name === "") {
         nicknameMessage.textContent = "캐릭터명을 입력해주세요.";
         nicknameChecked = false;
@@ -507,19 +604,31 @@ checkNickname.addEventListener("click", function() {
 reserveNext.addEventListener("click", function() {
     if (reservePage === 0) {
         if (!selectedRegion() || !selectedGuardian()) {
-            reserveMessage.textContent = "지역과 수호 캐릭터를 모두 선택해주세요.";
+            reserveMessage.textContent =
+                "지역과 수호 캐릭터를 모두 선택해주세요.";
             return;
         }
+
         showReserveStep(1);
+
     } else if (reservePage === 1) {
         if (!reserveNickname.value.trim() || !nicknameChecked) {
-            reserveMessage.textContent = "캐릭터명 입력과 중복 확인을 완료해주세요.";
+            reserveMessage.textContent =
+                "캐릭터명 입력과 중복 확인을 완료해주세요.";
             return;
         }
-        document.querySelector("#resultRegion").textContent = selectedRegion().value;
-        document.querySelector("#resultGuardian").textContent = selectedGuardian().value;
-        document.querySelector("#resultNickname").textContent = reserveNickname.value.trim();
+
+        document.querySelector("#resultRegion").textContent =
+            selectedRegion().value;
+
+        document.querySelector("#resultGuardian").textContent =
+            selectedGuardian().value;
+
+        document.querySelector("#resultNickname").textContent =
+            reserveNickname.value.trim();
+
         showReserveStep(2);
+
     } else if (reservePage === 2) {
         const item = {
             region: selectedRegion().value,
@@ -528,22 +637,28 @@ reserveNext.addEventListener("click", function() {
             date: new Date().toLocaleDateString("ko-KR"),
             cancelled: false
         };
+
         savedReservations.unshift(item);
         currentIndex = 0;
+
         try {
             saveReservations();
         } catch (error) {
             savedReservations.shift();
-            reserveMessage.textContent = "저장하지 못했습니다. 다시 시도해주세요.";
+            reserveMessage.textContent =
+                "저장하지 못했습니다. 다시 시도해주세요.";
             return;
         }
+
         showReservationCards();
         showCompletedReservation(item);
     }
 });
 
 reserveBack.addEventListener("click", function() {
-    if (reservePage > 0) showReserveStep(reservePage - 1);
+    if (reservePage > 0) {
+        showReserveStep(reservePage - 1);
+    }
 });
 
 reserveCreateAnother.addEventListener("click", function() {
@@ -555,3 +670,24 @@ cancelReserve.addEventListener("click", function() {
 });
 
 showReservationCards();
+
+//캐릭터슬라이드예정
+const gameplaySlides = document.querySelectorAll(".gameplay-slide");
+const gameplayCounter = document.querySelector("#gameplay-counter");
+let gameplayIndex = 0;
+
+function showGameplaySlide(index) {
+    gameplayIndex = (index + gameplaySlides.length) % gameplaySlides.length;
+    gameplaySlides.forEach(function(slide, i) {
+        slide.hidden = i !== gameplayIndex;
+    });
+    gameplayCounter.textContent = (gameplayIndex + 1) + " / " + gameplaySlides.length;
+}
+
+document.querySelector("#gameplay-prev").addEventListener("click", function() {
+    showGameplaySlide(gameplayIndex - 1);
+});
+document.querySelector("#gameplay-next").addEventListener("click", function() {
+    showGameplaySlide(gameplayIndex + 1);
+});
+showGameplaySlide(0);

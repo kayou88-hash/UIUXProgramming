@@ -491,7 +491,6 @@ body.dark .panel
         cursor: not-allowed;
     }
 
-/* 캐릭터 선점: 기존 THALASSA 색상과 투명도 유지 */
 #character-reservation {
     margin: 56px auto 0;
     padding: 24px;
@@ -695,3 +694,121 @@ body.dark .reservation-card, body.dark .reservation-empty { background: rgba(66,
         min-height: 42px;
     }
 }
+
+
+:root {
+    --page: #000000;
+    --ink: #e2e5ff;
+    --muted: #bfc0d4;
+    --line: #504d66;
+    --blue: #635bff;
+    --blue-hover: #4b43db;
+    --lavender: #b9b5ff;
+    --periwinkle: #b9b5ff;
+    --navy: #1e1427;
+    --lime: #d3d0ff;
+    --surface: rgba(30, 20, 39, .6);
+    --surface-soft: rgba(71, 71, 126, .85);
+}
+body.dark {
+    --page: #000000;
+    --ink: #f4f4f4;
+    --muted: #c3c8c7;
+    --line: #626469;
+    --blue: #635bff;
+    --blue-hover: #4b43db;
+    --lavender: #b9b5ff;
+    --periwinkle: #b9b5ff;
+    --navy: #303036;
+    --lime: #d3d0ff;
+    --surface: rgba(66, 68, 69, .6);
+    --surface-soft: rgba(80, 81, 95, .85);
+}
+
+.reservation-card-actions button, #reservePanel .reserve-actions button,
+.plan-filters .filter-button, .sidebar-cta { min-height: 48px; }
+button:focus-visible, .main-nav a:focus-visible, .sidebar-cta:focus-visible {
+    outline: 3px solid var(--periwinkle);
+    outline-offset: 3px;
+}
+.reserve-choice input:checked + span {
+    border-color: var(--blue);
+    box-shadow: inset 0 0 0 1px var(--blue);
+}
+.reserve-choice input:focus-visible + span {
+    outline: 3px solid var(--periwinkle);
+    outline-offset: 3px;
+}
+
+.reservation-card { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 248px; border-top: 3px solid var(--blue); }
+.reservation-card.is-cancelled { border-top-color: var(--muted); background: var(--surface-soft); }
+.reservation-card-top { flex-wrap: wrap; padding-right: 0; }
+.reservation-card-actions { flex-wrap: wrap; margin-top: auto; }
+.reservation-card-status { background: var(--surface-soft); }
+.reservation-card.is-cancelled .reservation-card-status { color: var(--muted); }
+body.dark .filter-button.is-active { color: #fff; }
+@media (max-width: 700px) { .reservation-card-grid { grid-template-columns: 1fr; } }
+
+.sidebar-cta { display: none; }
+@media (min-width: 901px) {
+    .site-header { position: fixed; inset: 0 auto 0 0; z-index: 30; width: 250px; max-width: none; height: 100vh; overflow-y: auto; margin: 0; padding: 0; background: rgba(20, 22, 45, 0.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .site-header .header-inner { display: flex; flex-direction: column; align-items: stretch; width: 100%; min-height: 100%; padding: 28px 18px 20px; }
+    .site-header h1 { font-size: 27px; overflow-wrap: anywhere; }
+    .site-header p { font-size: 13px; }
+    main, footer { margin-left: 250px; width: calc(100% - 250px); max-width: none; }
+    .sidebar-cta { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; margin: 24px 0 22px; padding: 12px; border-radius: 10px; background: var(--periwinkle); color: var(--navy); text-decoration: none; font-weight: 700; font-size: 13px; }
+    .site-header .main-nav { width: 100%; margin: 0; }
+    .site-header .main-nav a { display: flex; align-items: center; min-height: 44px; padding: 10px 13px; color: #f7f7ff; text-align: left; }
+    .site-header .main-nav a.is-current { background: rgba(99,91,255,.45); color: #fff; box-shadow: inset 3px 0 0 var(--lime); }
+    .site-header .main-nav a:hover { background: rgba(99,91,255,.25); }
+    .site-header .menu-toggle { display: none; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+    .site-header .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .site-header h1 { margin-bottom: 8px; }
+    .site-header p { width: 100%; }
+    .site-header .menu-toggle { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; }
+    .site-header .main-nav { display: none; order: 3; width: 100%; margin-left: 0; }
+    .site-header .main-nav.is-open { display: block; }
+    .site-header .main-nav a { display: block; min-height: 44px; padding: 10px 13px; text-align: left; }
+}
+@media (max-width: 600px) {
+    .site-header .main-nav { flex-direction: column; }
+    .site-header .menu-toggle { min-height: 48px; }
+}
+@media (min-width: 901px) {
+    .site-header .main-nav { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 5px; }
+}
+
+
+.sidebar-bgm audio { display: block; width: 100%; max-width: 100%; }
+.sidebar-bgm p { margin: 0 0 8px; }
+@media (min-width: 901px) {
+    .site-header .sidebar-bgm {
+        position: static;
+        width: 100%;
+        margin-top: auto;
+        padding: 16px 0 0;
+        box-sizing: border-box;
+        text-align: left;
+    }
+}
+@media (max-width: 900px) {
+    .site-header .sidebar-bgm {
+        width: 100%;
+        max-width: 300px;
+        margin: 16px auto 0;
+        padding: 12px;
+        box-sizing: border-box;
+    }
+}
+
+.main-title-logo {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+}
+.main-title-area { padding-top: 24px; text-align: center; }
