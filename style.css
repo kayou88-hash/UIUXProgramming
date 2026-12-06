@@ -812,3 +812,23 @@ body.dark .filter-button.is-active { color: #fff; }
     margin: 0 auto;
 }
 .main-title-area { padding-top: 24px; text-align: center; }
+
+/* 안내배치 */
+.draft-notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 8px 12px;
+    border: 1px solid #625d80;
+    border-radius: 10px;
+    background: rgba(30, 20, 39, .6);
+    text-align: left;
+}
+#character-reservation .draft-notice p { margin: 0; font-size: 14px; }
+.draft-notice button { font-size: 13px; min-height: 44px; }
+.draft-notice button[hidden], .draft-notice:has(p:empty) { display: none; }
+@media (max-width: 768px) {
+    .draft-notice { flex-wrap: wrap; }
+}

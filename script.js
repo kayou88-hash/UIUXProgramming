@@ -350,6 +350,94 @@ let nicknameChecked = false;
 let currentIndex = -1;
 let savedReservations = [];
 
+// 임시 저장 기능 추가
+const draftKey = "thalassa-character-draft-v1";
+const draftStatus = document.querySelector("#draft-status");
+const draftDiscard = document.querySelector("#draft-discard");
+
+function getDraftValues() {
+    return {
+        region: selectedRegion() ? selectedRegion().value : "",
+        guardian: selectedGuardian() ? selectedGuardian().value : "",
+        nickname: reserveNickname.value,
+        step: reservePage,
+        nicknameChecked: nicknameChecked
+    };
+}
+
+function hasDraftInput(draft) {
+    return Boolean(draft.region || draft.guardian || draft.nickname);
+}
+
+function saveDraft() {
+    if (reservePage === 3) return;
+    const draft = getDraftValues();
+    if (!hasDraftInput(draft)) {
+        clearDraft();
+        return;
+    }
+    draftDiscard.hidden = false;
+    try {
+        sessionStorage.setItem(draftKey, JSON.stringify(draft));
+        draftStatus.textContent = "작성 내용이 임시 저장되었습니다.";
+    } catch (error) {
+        draftStatus.textContent = "임시 저장에 실패했습니다. 새로고침 시 내용이 사라질 수 있습니다.";
+    }
+}
+
+function readDraft() {
+    try {
+        const draft = JSON.parse(sessionStorage.getItem(draftKey));
+        if (!draft || typeof draft.region !== "string" ||
+            typeof draft.guardian !== "string" || typeof draft.nickname !== "string" ||
+            ![0, 1, 2].includes(draft.step) || !hasDraftInput(draft)) return null;
+        return draft;
+    } catch (error) {
+        draftStatus.textContent = "임시 저장 내용을 읽지 못했습니다.";
+        return null;
+    }
+}
+
+function restoreDraft() {
+    const draft = readDraft();
+    if (!draft) return;
+    document.querySelectorAll('input[name="region-choice"]').forEach(function(input) {
+        input.checked = input.value === draft.region;
+    });
+    document.querySelectorAll('input[name="guardian-choice"]').forEach(function(input) {
+        input.checked = input.value === draft.guardian;
+    });
+    reserveNickname.value = draft.nickname.slice(0, 10);
+    reserveNicknameCount.textContent = reserveNickname.value.length + " / 10";
+    nicknameChecked = false;
+    // 기존 중복 확인 기능으로 현재 선점 목록을 다시 검사
+    if (draft.nicknameChecked === true) checkNicknameAvailability(false);
+    let step = draft.step;
+    if (!selectedRegion() || !selectedGuardian()) step = 0;
+    if (step === 2 && !nicknameChecked) step = 1;
+    if (step === 2) {
+        document.querySelector("#resultRegion").textContent = selectedRegion().value;
+        document.querySelector("#resultGuardian").textContent = selectedGuardian().value;
+        document.querySelector("#resultNickname").textContent = reserveNickname.value.trim();
+    }
+    showReserveStep(step, false);
+    draftDiscard.hidden = false;
+    draftStatus.textContent = "이전 작성 내용을 불러왔습니다.";
+}
+
+function clearDraft() {
+    try {
+        sessionStorage.removeItem(draftKey);
+        draftStatus.textContent = "";
+        draftDiscard.hidden = true;
+        return true;
+    } catch (error) {
+        draftStatus.textContent = "임시 저장 내용을 삭제하지 못했습니다.";
+        draftDiscard.hidden = false;
+        return false;
+    }
+}
+
 // 선점 목록
 try {
     savedReservations = JSON.parse(localStorage.getItem(storageName)) || [];
@@ -406,7 +494,7 @@ function selectedGuardian() {
     return document.querySelector('input[name="guardian-choice"]:checked');
 }
 
-function showReserveStep(index) {
+function showReserveStep(index, storeDraft = true) {
     reservePage = index;
 
     reserveSteps.forEach(function(step, i) {
@@ -422,6 +510,8 @@ function showReserveStep(index) {
     reserveNext.hidden = index === 3;
     reserveNext.textContent = index === 2 ? "선점 완료" : "다음 단계";
     reserveMessage.textContent = "";
+    // 13주차: 작성 단계 변경 시 임시 저장
+    if (storeDraft && index !== 3) saveDraft();
 }
 
 function resetReservation() {
@@ -440,7 +530,8 @@ function resetReservation() {
     nicknameChecked = false;
     currentIndex = -1;
 
-    showReserveStep(0);
+    showReserveStep(0, false);
+    clearDraft();
 }
 
 function showCompletedReservation(item) {
@@ -579,10 +670,12 @@ reserveNickname.addEventListener("input", function() {
     nicknameChecked = false;
     nicknameMessage.textContent = "중복 확인이 필요합니다.";
     nicknameMessage.classList.remove("is-valid");
+    saveDraft();
 });
 
-checkNickname.addEventListener("click", function() {
+function checkNicknameAvailability(storeDraft = true) {
     const name = reserveNickname.value.trim();
+    nicknameMessage.classList.remove("is-valid");
 
     const used = savedReservations.some(function(item) {
         return item.nickname === name && !item.cancelled;
@@ -599,6 +692,11 @@ checkNickname.addEventListener("click", function() {
         nicknameMessage.classList.add("is-valid");
         nicknameChecked = true;
     }
+    if (storeDraft) saveDraft();
+}
+
+checkNickname.addEventListener("click", function() {
+    checkNicknameAvailability();
 });
 
 reserveNext.addEventListener("click", function() {
@@ -650,6 +748,7 @@ reserveNext.addEventListener("click", function() {
             return;
         }
 
+        clearDraft();
         showReservationCards();
         showCompletedReservation(item);
     }
@@ -669,7 +768,17 @@ cancelReserve.addEventListener("click", function() {
     removeReservation(currentIndex);
 });
 
+// 선택 변경 및 초안 초기화
+ document.querySelectorAll('input[name="region-choice"], input[name="guardian-choice"]').forEach(function(input) {
+    input.addEventListener("change", saveDraft);
+});
+draftDiscard.addEventListener("click", function() {
+    resetReservation();
+    if (draftDiscard.hidden) draftStatus.textContent = "처음부터 입력할 수 있습니다.";
+});
+
 showReservationCards();
+restoreDraft();
 
 //캐릭터슬라이드예정
 const gameplaySlides = document.querySelectorAll(".gameplay-slide");
